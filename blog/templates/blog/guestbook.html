@@ -1,0 +1,36 @@
+{% extends "blog/base.html" %}
+{% block title %}Книга отзывов{% endblock %}
+{% block content %}
+<h1>Книга отзывов</h1>
+{% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+<div class="guestbook-grid">
+    <section class="entries">
+        <h2>Отзывы читателей</h2>
+        {% for entry in entries %}
+        <article class="entry">
+            <h3>{{ entry.full_name }}</h3>
+            <p>{{ entry.text|linebreaksbr }}</p>
+        </article>
+        {% empty %}
+        <p class="empty">Здесь появится первый проверенный отзыв.</p>
+        {% endfor %}
+    </section>
+    <section class="form-panel">
+        <h2>Оставить отзыв</h2>
+        <p>Все поля обязательны. Отзыв появится после проверки администратором.</p>
+        <form method="post" action="{% url 'blog:guestbook' %}">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+            <div class="field">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.help_text %}<small id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}
+                {{ field.errors }}
+            </div>
+            {% endfor %}
+            <button type="submit">Отправить отзыв <span aria-hidden="true">↗</span></button>
+        </form>
+    </section>
+</div>
+{% endblock %}

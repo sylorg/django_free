@@ -1,0 +1,2 @@
+# Совместимое имя файла из задания. Версии зафиксированы в requirements.txt.
+-r requirements.txt

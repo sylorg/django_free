@@ -1,0 +1,16 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% block title %}О блоге{% endblock %}
+{% block content %}
+<h1>О блоге</h1>
+<div class="about-grid">
+    <img class="about-image" src="{% static 'blog/images/stairs.jpg' %}" alt="Каменные ступени в солнечном дворе" width="960" height="640">
+    <div class="prose">
+        <h2>Смотреть по сторонам</h2>
+        <p>«Линия взгляда» — учебный блог о городской архитектуре. Здесь собраны короткие заметки об арках, лестницах и дворах, мимо которых мы часто проходим.</p>
+        <p>Автор блога — Бельский Александр Иванович, группа 2мг2.</p>
+        <p>В книге отзывов можно написать, какая деталь запомнилась вам на вашей улице.</p>
+        <a class="story-link" href="{% url 'blog:guestbook' %}">В книгу отзывов <span aria-hidden="true">↗</span></a>
+    </div>
+</div>
+{% endblock %}

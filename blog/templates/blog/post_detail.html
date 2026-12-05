@@ -1,0 +1,16 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<article class="post">
+    <a class="back" href="{% url 'blog:home' %}"><span aria-hidden="true">←</span> Все посты</a>
+    <h1>{{ post.title }}</h1>
+    <div class="meta">{{ post.subject }} <span aria-hidden="true">/</span> <time datetime="{{ post.date|date:'Y-m-d' }}">{{ post.date|date:"j E Y" }}</time></div>
+    <img class="post-image" src="{% static post.image %}" alt="{{ post.alt }}" width="960" height="640">
+    <div class="prose article-body">
+        <p class="lead">{{ post.summary }}</p>
+        {% for paragraph in post.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+        <a class="story-link" href="{% url 'blog:guestbook' %}">Оставить отзыв <span aria-hidden="true">↗</span></a>
+    </div>
+</article>
+{% endblock %}

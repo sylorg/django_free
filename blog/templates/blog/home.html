@@ -1,0 +1,21 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% block title %}Город в деталях{% endblock %}
+{% block content %}
+<h1>Город в деталях</h1>
+<div class="stories">
+    {% for slug, post in posts.items %}
+    <article class="story">
+        <a class="story-image" href="{% url 'blog:post_detail' slug %}" aria-label="Читать «{{ post.title }}»">
+            <img src="{% static post.image %}" alt="{{ post.alt }}" {% if not forloop.first %}loading="lazy"{% endif %} width="960" height="640">
+        </a>
+        <div class="story-copy">
+            <div class="meta">{{ post.subject }} <span aria-hidden="true">/</span> <time datetime="{{ post.date|date:'Y-m-d' }}">{{ post.date|date:"j E Y" }}</time></div>
+            <h2><a href="{% url 'blog:post_detail' slug %}">{{ post.title }}</a></h2>
+            <p>{{ post.summary }}</p>
+            <a class="story-link" href="{% url 'blog:post_detail' slug %}">Читать пост <span aria-hidden="true">↗</span></a>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}

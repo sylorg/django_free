@@ -1,0 +1,30 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Блог{% endblock %} · Линия взгляда</title>
+    <link rel="stylesheet" href="{% static 'blog/site.css' %}">
+</head>
+<body>
+    <a class="skip-link" href="#main">К содержанию</a>
+    <header class="masthead wrap">
+        <a class="brand" href="{% url 'blog:home' %}">
+            <span class="brand-mark" aria-hidden="true"></span>Линия взгляда
+        </a>
+        {% with current=request.resolver_match.url_name %}
+        <nav aria-label="Основная навигация">
+            <a href="{% url 'blog:home' %}" {% if current == 'home' %}aria-current="page"{% elif current == 'post_detail' %}aria-current="location"{% endif %}>Главная</a>
+            <a href="{% url 'blog:about' %}" {% if current == 'about' %}aria-current="page"{% endif %}>О блоге</a>
+            <a href="{% url 'blog:guestbook' %}" {% if current == 'guestbook' %}aria-current="page"{% endif %}>Книга отзывов</a>
+        </nav>
+        {% endwith %}
+    </header>
+    <main id="main" class="wrap">{% block content %}{% endblock %}</main>
+    <footer class="wrap footer">
+        <span>Линия взгляда</span>
+        <a href="{% url 'blog:guestbook' %}">Оставить отзыв <span aria-hidden="true">↗</span></a>
+    </footer>
+</body>
+</html>
